@@ -9,11 +9,13 @@ CREATE TABLE hechos_ventas (
 	id_producto INT,
 	id_fecha INT,
 	id_hora INT,
-	-- numero_linea INT,
+	numero_linea INT,
 	cantidad INT,
 	pvp DOUBLE PRECISION,
 	total DOUBLE PRECISION,
 
+	PRIMARY KEY (id_ticket, numero_linea, id_tienda, id_producto, id_fecha, id_hora),
+	
 	FOREIGN KEY (id_ticket) REFERENCES dimension_ticket(id_ticket),
 	FOREIGN KEY (id_tienda) REFERENCES dimension_tienda(id_tienda),
 	FOREIGN KEY (id_producto) REFERENCES dimension_producto(id_producto),
@@ -31,7 +33,7 @@ INSERT INTO hechos_ventas (
 	id_producto,
 	id_fecha,
 	id_hora,
-	-- numero_linea,
+	numero_linea,
 	cantidad,
 	pvp,
 	total
@@ -42,7 +44,7 @@ SELECT
 	dp.id_producto,
 	df.id_fecha,
 	dh.id_hora,
-	--¿como creamos el numero de línea? numero_linea,
+	ltl.numero_linea,
 	ltl.cantidad,
 	ltl.pvp,
 	ltl.cantidad * ltl.pvp
@@ -58,7 +60,7 @@ JOIN dimension_tienda dti
 	ON tl.tienda = dti.codigo
 
 JOIN dimension_producto dp
-	ON ltl.codigo_producto = dp.codigo
+	ON ltl.producto = dp.codigo
 
 JOIN dimension_fecha df
 	ON CAST(SUBSTRING(tl.fecha, 9, 2) AS INT) = df.dia
